@@ -40,7 +40,7 @@ ninja.data = [{
         
           title: "Part 1: Audio AI has a strawberry flavored problem",
         
-        description: "Neural audio encoders tokenize sound at the level of whole windows (textures), so the components that make up a sound, like the 440 Hz partial of an A, sit below the token and are not directly available to anything trained on the tokens.",
+        description: "Does audio tokenization preserve meaningful physical structure in sound?",
         section: "Posts",
         handler: () => {
           
@@ -51,7 +51,7 @@ ninja.data = [{
         
           title: "Part 2: Audio interpretability tools have a swiss cheese problem",
         
-        description: "Trained audio encoders register sub-token structure (the latent changes when a component changes) but don’t encode it: a component like A440 has no consistent direction a downstream model can reuse across contexts.",
+        description: "How reliable are the audio interpretability tools we use to find out?",
         section: "Posts",
         handler: () => {
           
@@ -62,7 +62,7 @@ ninja.data = [{
         
           title: "Part 3: Latent audio spaces have a...pizza problem?",
         
-        description: "Randomly initialized audio encoders give components consistent directions because they behave almost linearly; training makes the signals reaching their activations much larger, which pushes them into the nonlinear regime, and the directions become context-dependent.",
+        description: "Training scrambles meaningful recurring structure in audio data.",
         section: "Posts",
         handler: () => {
           
@@ -73,7 +73,7 @@ ninja.data = [{
         
           title: "Part 4: Fixing the pizza problem without retraining",
         
-        description: "A fixed filterbank, run over time on a frozen DAC latent (GLRF), gives components consistent, specific directions with no training and no change to the encoder or decoder, and standard reconstruction metrics can’t see the difference.",
+        description: "We can recover that scrambled structure after training.",
         section: "Posts",
         handler: () => {
           
@@ -84,7 +84,7 @@ ninja.data = [{
         
           title: "Part 5: Sub-signal control is a watermelon-flavored robotics problem",
         
-        description: "Robots perceive through signals (contact, vibration, tactile, motor current, audio) whose recurring parts sit below the token of any learned encoder, so the diagnosis and fix from audio are a research agenda for embodied systems, and a precondition for policies that generalize across contexts.",
+        description: "The same problem arises whenever sensory encoders reason over structured physical data, which makes it relevant to physical AI and robotics.",
         section: "Posts",
         handler: () => {
           
