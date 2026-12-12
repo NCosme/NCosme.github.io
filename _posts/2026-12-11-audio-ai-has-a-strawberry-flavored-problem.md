@@ -20,7 +20,7 @@ toc:
   - name: "References"
 ---
 
-*This work was done during my PhD at Yale. Views are my own.*
+*This work is based on my dissertation research, done at Yale. All views are my own.*
 
 In 2024, screenshots of chatbots miscounting the r’s in “strawberry” went viral.
 

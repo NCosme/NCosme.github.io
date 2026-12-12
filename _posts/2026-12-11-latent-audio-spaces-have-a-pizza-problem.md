@@ -20,7 +20,7 @@ toc:
   - name: "References"
 ---
 
-*This work was done during my PhD at Yale. Views are my own.*
+*This work is based on my dissertation research, done at Yale. All views are my own.*
 
 Every post so far has spotlighted some AI problem named after delicious food. Post 1 talked about strawberries. Post 2 talked about swiss cheese. This post is bringing it back home to Brooklyn. We're talking about pizza.
 

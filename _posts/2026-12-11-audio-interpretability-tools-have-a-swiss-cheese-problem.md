@@ -18,7 +18,7 @@ toc:
   - name: "References"
 ---
 
-*This work was done during my PhD at Yale. Views are my own.*
+*This work is based on my dissertation research, done at Yale. All views are my own.*
 
 The first post in this series argued that much of the meaningful recurring structure in audio is spectrotemporal. I.e., it lives in the relationships between frequencies and how they change over time. But audio encoders tokenize in the time domain, which means that each token summarizes all the acoustic structure in a short stretch of audio. Therefore, the structure we care about lives inside each token. For this structure to be useful downstream, the encoder has to expose it in a consistent, reusable way. Otherwise, we risk having a strawberry problem.
 

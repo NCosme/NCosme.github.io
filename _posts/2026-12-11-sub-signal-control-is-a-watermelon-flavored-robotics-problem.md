@@ -16,7 +16,7 @@ toc:
   - name: "References"
 ---
 
-*This work was done during my PhD at Yale. Views are my own.*
+*This work is based on my dissertation research, done at Yale. All views are my own.*
 
 It was hot in Brooklyn this summer, so I shared some cold watermelon with my one-year-old. He normally eats fruit with his hands, but once he saw me use a fork, he wanted one too. After a few missed attempts (baby forks are dull and bendy), he speared a piece and ate it. I was thrilled, and reminded of Moravec's paradox (Moravec, 1988).
 
