@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 2: Audio interpretability tools have a swiss cheese problem"
-description: "How reliable are the audio interpretability tools we use to find out?"
+description: "Are our audio interpretability tools reliable? Not really."
 date: 2026-12-11 09:03:00
 tags: audio interpretability
 categories: structural-bottlenecks

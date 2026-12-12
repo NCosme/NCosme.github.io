@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 4: Fixing the pizza problem without retraining"
-description: "We can recover that scrambled structure after training."
+description: "We can recover the structure that training scrambles, without retraining."
 date: 2026-12-11 09:01:00
 tags: audio interpretability
 categories: structural-bottlenecks

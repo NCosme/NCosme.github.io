@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 1: Audio AI has a strawberry flavored problem"
-description: "Does audio tokenization preserve meaningful physical structure in sound?"
+description: "Does audio tokenization preserve meaningful physical structure in sound? Not really."
 date: 2026-12-11 09:04:00
 tags: audio interpretability
 categories: structural-bottlenecks
