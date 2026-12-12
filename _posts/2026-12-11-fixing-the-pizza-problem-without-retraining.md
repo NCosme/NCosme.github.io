@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 4: Fixing the pizza problem without retraining"
-description: "A fixed filterbank, run over time on a frozen DAC latent (GLRF), gives components consistent, specific directions with no training and no change to the encoder or decoder, and standard reconstruction metrics can’t see the difference."
+description: "We can recover that scrambled structure after training."
 date: 2026-12-11 09:01:00
 tags: audio interpretability
 categories: structural-bottlenecks

@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 5: Sub-signal control is a watermelon-flavored robotics problem"
-description: "Robots perceive through signals (contact, vibration, tactile, motor current, audio) whose recurring parts sit below the token of any learned encoder, so the diagnosis and fix from audio are a research agenda for embodied systems, and a precondition for policies that generalize across contexts."
+description: "The same problem arises whenever sensory encoders reason over structured physical data, which makes it relevant to physical AI and robotics."
 date: 2026-12-11 09:00:00
 tags: audio interpretability
 categories: structural-bottlenecks

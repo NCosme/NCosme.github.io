@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 3: Latent audio spaces have a...pizza problem?"
-description: "Randomly initialized audio encoders give components consistent directions because they behave almost linearly; training makes the signals reaching their activations much larger, which pushes them into the nonlinear regime, and the directions become context-dependent."
+description: "Training scrambles meaningful recurring structure in audio data."
 date: 2026-12-11 09:02:00
 tags: audio interpretability
 categories: structural-bottlenecks

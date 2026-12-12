@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 1: Audio AI has a strawberry flavored problem"
-description: "Neural audio encoders tokenize sound at the level of whole windows (textures), so the components that make up a sound, like the 440 Hz partial of an A, sit below the token and are not directly available to anything trained on the tokens."
+description: "Does audio tokenization preserve meaningful physical structure in sound?"
 date: 2026-12-11 09:04:00
 tags: audio interpretability
 categories: structural-bottlenecks

@@ -1,7 +1,7 @@
 ---
 layout: distill
 title: "Part 2: Audio interpretability tools have a swiss cheese problem"
-description: "Trained audio encoders register sub-token structure (the latent changes when a component changes) but don’t encode it: a component like A440 has no consistent direction a downstream model can reuse across contexts."
+description: "How reliable are the audio interpretability tools we use to find out?"
 date: 2026-12-11 09:03:00
 tags: audio interpretability
 categories: structural-bottlenecks
