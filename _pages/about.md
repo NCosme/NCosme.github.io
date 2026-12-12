@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: Interpretability of audio models, and what it means for physical AI.
+subtitle: PhD @ Yale. Taking apart audio models to learn how they generalize, then making them better. Thinking next about task generalization in embodied AI.
 
 profile:
   align: right
