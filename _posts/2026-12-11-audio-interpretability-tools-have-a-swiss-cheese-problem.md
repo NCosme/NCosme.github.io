@@ -1,8 +1,8 @@
 ---
 layout: distill
-title: "Audio interpretability tools have a swiss cheese problem"
+title: "Part 2: Audio interpretability tools have a swiss cheese problem"
 description: "Trained audio encoders register sub-token structure (the latent changes when a component changes) but don’t encode it: a component like A440 has no consistent direction a downstream model can reuse across contexts."
-date: 2026-12-11 09:01:00
+date: 2026-12-11 09:03:00
 tags: audio interpretability
 categories: structural-bottlenecks
 authors:
@@ -42,7 +42,7 @@ To try and shuffle the deck of slices, I've been teasing apart the distinction b
 
 As explained in Post 1, I take an audio token to be the latent vector the encoder produces (since not all models quantize). A token, then, is a vector. It has one dimension for each output channel of the encoder. We can also think of this geometrically. In this view, the output channels form axes and each token lives somewhere in the space defined by these axes. I will call this point the token's *address*. For example, if the token were a vector of two numbers, it might look like a point on a map. Its position is determined by its value along each dimension: how far east, and how far north?
 
-![A token with two numbers, and the same token as a point on a map](/assets/img/posts/swiss-cheese-fig1.png)
+![A token with two numbers, and the same token as a point on a map](/assets/img/posts/swiss-cheese-fig1.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 1. A token with two numbers is a point on a map. A real token has hundreds of numbers, so hundreds of directions.*
 
@@ -62,7 +62,7 @@ Since almost all sounds I tested had their own house address in the latent space
 
 To test this question, let's construct the city. Every audio token, whether pure tone or mixture, has its own house. Let's say that the token for total silence lives in a house at the town center (the star in Figure 2) because we need a point of comparison. And let's also say that pure tones (sounds with one frequency component) live scattered around the town center in their respective houses (circles in Figure 2).
 
-![Pure tones around the town center](/assets/img/posts/swiss-cheese-fig2.png)
+![Pure tones around the town center](/assets/img/posts/swiss-cheese-fig2.png){: style="width: 48%; display: block; margin: 0 auto;"}
 
 *Figure 2. Silence lives at the town center, and each pure tone lives in its own house around it. The walk from the town center to a tone's house (grey lines; orange for the 440 Hz tone) is that tone's set of walking directions. Schematic.*
 
@@ -78,7 +78,7 @@ So instead of assuming the walk, we have to retrace the encoder's steps, top-dow
 
 If we subtract the original tone's house from the mixture's house, we get the direction the encoder actually took when 440 Hz joined the party. Figure 3 shows these directions as red arrows. One of two things can happen. Either the arrow points the same way with the same magnitude every time (i.e., the same direction), no matter which pure tone we started from (right side of Figure 3), or it changes orientation and scale with the starting tone (left side). In the first case, 440 Hz has a stable, context-independent direction: one reusable instruction that works everywhere, and that no other tone shares. Both conditions are necessary. In the second case, the direction is context-dependent. The catch is that we can't tell which case we're in from the tone alone. We can only tell after subtracting.
 
-![Adding energy at 440 Hz to different pure tones, around the town center](/assets/img/posts/swiss-cheese-fig3.png)
+![Adding energy at 440 Hz to different pure tones, around the town center](/assets/img/posts/swiss-cheese-fig3.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 3. Adding energy at 440 Hz to different pure tones. Each pure tone's house is a walk from the town center (silence). Left: adding energy at 440 Hz takes a different walk from each house. Right: it takes the same walk every time, matching the walk from the town center to the pure tone at 440 Hz. Schematic.*
 
@@ -100,7 +100,7 @@ I ran a suite of tests on this idea, across three popular encoders (DAC, EnCodec
 
 Since the idea of a subspace captures both possibilities, I'll stop using the word direction and start using the word subspace. Regardless, every encoder passes this step easily. That is, every encoder gives each pure tone a very specific subspace.
 
-![The subspace test: Q1 to Q3](/assets/img/posts/swiss-cheese-fig4.png)
+![The subspace test: Q1 to Q3](/assets/img/posts/swiss-cheese-fig4.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 ***Figure 4.** The subspace tests, drawn in two dimensions. Q1. The tone alone sets its subspace (shaded blue). Q2. The tone's walk in a mixture (solid blue arrow) splits into two parts: the part that runs along the subspace (thick blue line) and the part that strays off it (dotted line). The tone only partly walks in the original subspace's direction. Q3. The same split for a decoy tone's walk. The decoy walks less along the original subspace's direction than the tone in Q2, but still somewhat. Numbers are illustrative.*
 
@@ -110,7 +110,7 @@ Since the idea of a subspace captures both possibilities, I'll stop using the wo
 
 The magnitude spectrogram (which is built to expose time-frequency structure) scores 0.98. Each tone basically takes the same walk in every mixture, and other tones generally don't join that walk. The three trained encoders score 0.34 to 0.49, which reflects poor performance in questions 2 and 3.
 
-![Results: how much of each tone's walk stays within its subspace, and how much other tones share it](/assets/img/posts/swiss-cheese-fig5.png)
+![Results: how much of each tone's walk stays within its subspace, and how much other tones share it](/assets/img/posts/swiss-cheese-fig5.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 ***Figure 5.** Results pooled over six tone frequencies. Filled blue dots show how much of a tone's walk in mixtures lands within its solo subspace. Open red dots show how much of the worst decoy's walk lands within that same subspace. Score = Filled - open.*
 

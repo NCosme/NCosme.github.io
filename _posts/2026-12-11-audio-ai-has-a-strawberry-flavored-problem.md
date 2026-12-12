@@ -1,8 +1,8 @@
 ---
 layout: distill
-title: "Audio AI has a strawberry flavored problem"
+title: "Part 1: Audio AI has a strawberry flavored problem"
 description: "Neural audio encoders tokenize sound at the level of whole windows (textures), so the components that make up a sound, like the 440 Hz partial of an A, sit below the token and are not directly available to anything trained on the tokens."
-date: 2026-12-11 09:00:00
+date: 2026-12-11 09:04:00
 tags: audio interpretability
 categories: structural-bottlenecks
 authors:
@@ -22,7 +22,7 @@ toc:
 
 In 2024, screenshots of chatbots miscounting the r’s in “strawberry” went viral.
 
-![](/assets/img/posts/strawberry-fig1.png)
+![](/assets/img/posts/strawberry-fig1.png){: style="width: 50%; display: block; margin: 0 auto;"}
 
 Figure 1. Source: <https://www.linkedin.com/posts/emollick_the-strawberry-thing-was-very-funny-but-probably-activity-7503931728810409985-R3Br>
 
@@ -60,19 +60,19 @@ Researchers have complained for a while (and rightly so) that because audio even
 
 Most things make sound by vibrating. If we pluck a guitar string, for example, it moves back and forth. In acoustic physics, we model that motion as the sum of several pure motions (the string's normal modes). Each mode has its own shape along the string and its own preferred frequency (how many times it oscillates back and forth per second), set by the string's length, tension, material, etc. (Kinsler et al., 2000; Fletcher & Rossing, 1998).
 
-![A string's normal modes, alone and all at once, following one point](/assets/img/posts/strawberry-fig2.png)
+![A string's normal modes, alone and all at once, following one point](/assets/img/posts/strawberry-fig2.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 2. We can model a string's motion as a sum of normal modes. Left: each mode's shape along the string. Right: how one point on the string (the open circle) moves over time under each mode.*
 
 The total vibration of the string then pushes the surrounding air into a pattern of high and low pressure. We call that pattern a *sound wave*. Because the wave carries the total motion of its source (when things remain small and local), its shape reflects the approximate sum of those smaller vibrations, which I will call *frequency components*.
 
-![Air molecules bunch and spread with the sound wave](/assets/img/posts/strawberry-fig3.png)
+![Air molecules bunch and spread with the sound wave](/assets/img/posts/strawberry-fig3.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 3. A sound wave in the air. Where the air molecules bunch up, the pressure is high; where they spread out, it is low. The curve underneath measures that pressure, and its shape follows the string's total motion over time in Figure 2.*
 
 To turn a sound wave into a digital audio recording, we capture it with a microphone. First, we record the movement of a diaphragm inside the microphone as the sound wave passes (its position over time traces out the same shape of the sound wave given in Figures 2 and 3). Second, we sample that record (generally, 44,100 times per second) to create a discrete representation of the continuous wave. Whew. I will call this string of numbers the *waveform* representation of a sound wave (sometimes called a time-domain representation).
 
-![Sampling the microphone's motion into a row of numbers](/assets/img/posts/strawberry-fig4.png)
+![Sampling the microphone's motion into a row of numbers](/assets/img/posts/strawberry-fig4.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 *Figure 4. Sampling. As a sound wave passes, the microphone's diaphragm moves with the air pressure. We sample this record at evenly spaced moments, and each measurement becomes a number. We call the row of numbers a digital sound recording.*
 
@@ -88,7 +88,7 @@ What actually recurs is time-frequency structure, which tells us how energy is d
 
 The important thing is that this structure recurs across different instruments and performance settings. If we hear a guitar and a cello playing the same note, A with a fundamental of 110 Hz, we can generally tell that they're playing the same note, even when other things are sounding. That is, our brains recognize that two time-frequency structures within two sound waves are approximately the same (Moore, 2012). As the bottom of Figure 5 shows, the relative strengths of the components in those structures differ, and this helps us hear that the cello has a different kind of sound than the guitar, but the structures (the spacing of vertical lines on the x-axis) are the same.
 
-![Same note played by two different instruments](/assets/img/posts/strawberry-fig5.png)
+![Same note played by two different instruments](/assets/img/posts/strawberry-fig5.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 5. Two synthesized instruments playing the same note (A, 110 Hz). The waveforms look very different, but the frequencies (the vertical lines in the lower pair of plots) land in the same places: 110 Hz, 220 Hz, 330 Hz, 440 Hz, etc. However, the strengths of those frequencies differ. Synthetic sounds used for clarity.*
 
@@ -104,13 +104,13 @@ As air passes through the vocal tract, the throat and mouth resonate more strong
 
 For example, when someone says a vowel, their vocal folds produce a series of frequency components determined by the pitch at which they say the vowel. The vocal tract then amplifies some of those components, depending on how close they are to its resonances. The resulting formant pattern helps us distinguish one vowel from another, just as component strengths help us distinguish a cello from a guitar.
 
-![Same voice, different vowels](/assets/img/posts/strawberry-fig6.png)
+![Same voice, different vowels](/assets/img/posts/strawberry-fig6.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 6. The same voice saying two different vowels. To my knowledge, each person's vocal folds set the harmonics (vertical grey lines), which are the same in both graphs. The vocal tract sets the formants (orange curve), which move. The proportion between formants changes with the vowel. Synthetic sounds used for clarity.*
 
 Formant frequencies vary between speakers. A child and an adult saying the same vowel, for example, will generally have different formant frequencies because their vocal tracts are different sizes (Peterson & Barney, 1952). So this is also a fuzzy science. But the overall pattern of formants, including their relative positions, is consistent enough for the brain (downstream of the ear) to recognize the same vowel across different voices and pitches. Even when other people are talking.
 
-![Different voices, same vowel](/assets/img/posts/strawberry-fig7.png)
+![Different voices, same vowel](/assets/img/posts/strawberry-fig7.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 7. Two different voices saying the same vowel. Because they are different voices, they have different harmonics (vertical grey lines). The higher voice's harmonics are spaced farther apart and its formants sit a little higher, but the formants' proportions stay about the same. Synthetic sounds used for clarity.*
 
@@ -144,7 +144,7 @@ But if the tokens encode whole moments of sound without also providing a reliabl
 
 ## So, which one happens?
 
-My research leads me to believe that modern encoders fall into the latter camp, encoding whole moments of sound without giving recurring sub-token structure stable directions. Audio interpretability researchers have started to circle around this issue, but to my knowledge, it is still a fuzzy problem (e.g., Sadok et al., 2025; Ye et al., 2025; Vigneaux & Cole, 2026). This is similar in spirit to recent work asking whether mixing stems corresponds to adding latents, though I start one level down, from the physically recurrent frequency structure that stems are themselves made of (Torres et al., 2025; Hawley & Tackett, 2024).
+My research leads me to believe that modern encoders fall into the latter camp, encoding whole moments of sound without giving recurring sub-token structure stable directions. Audio interpretability researchers have started to circle around this issue, but to my knowledge, it is still a fuzzy problem (e.g., Sadok et al., 2025; Ye et al., 2025; Vigneaux & Cole, 2026). This is similar in spirit to recent work asking whether mixing stems corresponds to adding latents, though I work at an even more granular level (Torres et al., 2025; Hawley & Tackett, 2024).
 
 The next post in this series shows that three state-of-the-art encoders do not give sub-token acoustic structures context-independent directions; those structures are only represented implicitly, in context-dependent chunks. The post after that offers a reason why: randomly initialized versions of most encoders I tested actually do give recurring acoustic structure stable directions, and training undoes this (ironically, owing to nonlinearities that are supposed to help bring out structure). The final two posts suggest one way to recover some of that structure in trained models, and implications for physical AI domains other than audio.
 

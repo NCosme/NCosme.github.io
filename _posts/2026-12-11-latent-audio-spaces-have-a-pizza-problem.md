@@ -1,6 +1,6 @@
 ---
 layout: distill
-title: "Latent audio spaces have a...pizza problem?"
+title: "Part 3: Latent audio spaces have a...pizza problem?"
 description: "Randomly initialized audio encoders give components consistent directions because they behave almost linearly; training makes the signals reaching their activations much larger, which pushes them into the nonlinear regime, and the directions become context-dependent."
 date: 2026-12-11 09:02:00
 tags: audio interpretability
@@ -30,6 +30,8 @@ We can borrow and broaden the pizza analogy (why not?). Let's imagine two duelin
 
 The second pizzeria piles a single stack of toppings onto every slice, and lays out its counter by a holistic summary of each stack (e.g., spicy, meaty, spicy and meaty). There are plenty of mushrooms to be found, but no mushroom slice and no mushroom label. Instead, every mushroom is buried in a stack of pepperoni, sausage, chicken cutlet, and not pineapple. To isolate one, you have to grab a whole stack and pick it out. And what you learn picking one mushroom out of one stack doesn't help much with the next, because they're in a different place each time. This is roughly what the trained encoders give us (with more pineapple).
 
+![Two pizzerias: one topping per slice vs. mixed stacks on every slice](/assets/img/posts/pizza-pizzerias.png){: style="width: 65%; display: block; margin: 0 auto;"}
+
 This all seems counterintuitive, given how many people have advocated for representations to explicitly encode time-frequency information in a context-independent way (a small smattering: Ravanelli & Bengio, 2018; Engel et al., 2020; Zeghidour et al., 2021). Why does training seem to subvert an otherwise time-frequency organized representation?
 
 I'm still digging into this, but I think at least part of the picture comes down to linearity.
@@ -52,7 +54,7 @@ First, if we turn the input's amplitude up, the amplitude of the response should
 
 Second, if we play two sounds together, the response to the mixture should equal the response to the first sound alone plus the response to the second sound alone. To check, I encode each of two pure tones by itself, and add these responses. I then encode a mixture of both pure tones, and I measure how far the response to the sum is from the sum of responses to the pair. The delta is about 15–18% of the pair's response, which is not perfect, but it is close enough to be consistent with the amplitude result. In fact, all linearity tests I ran painted the same picture: the random init encoders behave *near*-linearly for most real sounds in speech, environmental audio, and music.
 
-![Two linearity checks, drawn as walks](/assets/img/posts/pizza-fig1.png)
+![Two linearity checks, drawn as walks](/assets/img/posts/pizza-fig1.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 *Figure 1. Two linearity checks, drawn as walks on the map from Post 2. Left: if the encoder is linear, playing a sound 2× louder should double the walk to its house. Right: walking to tone A and then to tone B should land at the mixture's house. In both, the open circle is where a linear encoder lands, and the square is where an encoder that bends the signal lands instead. The orange line is the miss. Positions are illustrative.*
 
@@ -127,7 +129,7 @@ We can sum this up by thinking of a map projection. The Earth is 3D. Any flat ma
 
 Likewise, a trained encoder is a nonlinear map from sound to tokens, and it also distorts distances. Up close, within one texture neighborhood, it behaves almost linearly. But its local scale and orientation change from one neighborhood to the next. We saw this above with directions: A440's direction depends on the mixture (neighborhood) it's part of. No stable, context-independent direction. But the distortion issue also affects motion through the latent space. For example, changing A440 to another note moves the token one way in a bright, noisy sound, and a different way, by a different amount, in a dark, tonal sound. In a linear map, neither would happen. A tone would land in the same place, and the same change would move the token the same way, regardless of context.
 
-![The same change on an even grid and a warped grid](/assets/img/posts/pizza-fig2.png)
+![The same change on an even grid and a warped grid](/assets/img/posts/pizza-fig2.png){: style="width: 65%; display: block; margin: 0 auto;"}
 
 *Figure 2. The same change, two different walks. Left: on an even grid (a linear map), changing A440 to another note is the same walk no matter which mixture we start from. Right: the trained encoder warps the grid, so the same change becomes a walk of a different length and direction in each mixture. Schematic, not data.*
 

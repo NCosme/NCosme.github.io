@@ -1,8 +1,8 @@
 ---
 layout: distill
-title: "Fixing the pizza problem without retraining"
+title: "Part 4: Fixing the pizza problem without retraining"
 description: "A fixed filterbank, run over time on a frozen DAC latent (GLRF), gives components consistent, specific directions with no training and no change to the encoder or decoder, and standard reconstruction metrics can’t see the difference."
-date: 2026-12-11 09:03:00
+date: 2026-12-11 09:01:00
 tags: audio interpretability
 categories: structural-bottlenecks
 authors:
@@ -33,7 +33,7 @@ An encoder is effectively a compression map from the raw waveform to the latent.
 
 However, it is somewhat less useful in frequency. Downsampling in time often causes frequency components to fold to lower-frequency proxies. The idea is that if we uniformly sample a tone 44100 times per second, we see all the bends and twists in the tone. But if we uniformly sample it, say, 86 times per second (about DAC's token rate), we might miss some of those bends and twists, leading us to think that we're actually sampling a slower frequency. For example, a 440 Hz tone might show up as a 9 Hz proxy. This applies to frequency components within single tones and mixtures.
 
-![Folding: a fast tone sampled too slowly looks like a slow one](/assets/img/posts/pizza-fix-fig1.png)
+![Folding: a fast tone sampled too slowly looks like a slow one](/assets/img/posts/pizza-fix-fig1.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 *Figure 1. Folding. A fast tone (solid) sampled too slowly (dots) looks like a much slower tone (dotted): its proxy. Sounds synthesized for clarity.*
 
@@ -45,7 +45,7 @@ In this case, we just need to find each proxy's frequency. If each proxy stands 
 
 Let's run a fixed filterbank along each channel's sequence of tokens, like a spectrogram runs filters along a waveform. Each filter is a short sine wave that fades in and out (a Hann-windowed Gabor atom; Gabor, 1946), and it asks how strongly this channel is oscillating at this frequency right now. Then, let's fit one small linear map per channel that turns the filterbank outputs back into the original latent.
 
-![The fixed basis, built like an autoencoder](/assets/img/posts/pizza-fix-fig2.png)
+![The fixed basis, built like an autoencoder](/assets/img/posts/pizza-fix-fig2.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 *Figure 2. The fixed basis, built like an autoencoder. A fixed filterbank turns one latent channel into filter outputs: how strongly that channel is oscillating at each rate over time. This is where we read and edit components. A small linear map then turns the filter outputs back into the channel, nearly exactly, so the frozen decoder gets the input it always did.*
 
@@ -69,7 +69,7 @@ This works even in the raw latent: we can always take a tone's solo walking dire
 
 But removing a tone means retracing the walk the encoder actually took when that tone joined this mixture. That walk changes from mixture to mixture, and the mixture alone doesn't tell us which one it was. We could work it out if we also had the mixture without the tone: encode both and subtract. But that's just interpolating between two endpoints we already know, and it only works for that one pair of sounds, so nothing downstream can learn it once and reuse it. When we try to make this change, then decode and compare the result to the real target mixture, it does not work. The swap with the raw latent only lowers the old note by 9 dB, so it's still clearly audible. The SAE bases perform about the same. However, in the fixed basis, the old note basically drops to the noise floor, which means it is effectively gone. In the fixed basis, a tone takes the same walk in every mixture, so the directions we learn from the tone alone work both ways: they add the tone and remove it.
 
-![Adding vs removing a tone, as walks](/assets/img/posts/pizza-fix-fig3.png)
+![Adding vs removing a tone, as walks](/assets/img/posts/pizza-fix-fig3.png){: style="width: 80%; display: block; margin: 0 auto;"}
 
 *Figure 3. Adding vs removing a tone, drawn as walks on the map from Post 2. Left: adding 440 Hz's solo walk to a mixture works in any basis, because the decoder plays along. Middle: in the raw latent, the walk the encoder actually took when 440 Hz joined the mixture (purple) isn't the solo walk (orange), so subtracting the solo walk misses the mixture without the tone. Right: in the fixed basis, the two walks are the same, so subtracting lands. Positions are illustrative.*
 
