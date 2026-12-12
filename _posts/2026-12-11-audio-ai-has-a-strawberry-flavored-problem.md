@@ -36,7 +36,7 @@ In both text and audio, tokenization chunks data at some level of abstraction, a
 
 ## Language
 
-We might imagine structure in text data climbing a rough ladder of recurrence. Letters are the bottom rung of the ladder, which means they recur a lot. Short strings of letters (sub-words) recur often but not as often as letters, words less often, phrases less still, and whole texts almost never.
+We might imagine structure in text data climbing a rough ladder of recurrence. Letters are the bottom rung of the ladder, which means they recur a lot. Short strings of letters (sub-words) recur often but not as often as letters, words less often, phrases less still, and whole texts almost never. That would be copyright infringement. 
 
 To my knowledge, language models mostly tokenize somewhere between the letter and word levels. They do this using algorithms like byte-pair encoding (BPE), which starts with individual characters and repeatedly merges the most frequent adjacent pair into a new token until the vocabulary reaches a predetermined size (Sennrich et al., 2016). This kind of scheme makes sequences shorter, and shorter sequences are cheaper, because attention cost scales with sequence length (Vaswani et al., 2017).
 
