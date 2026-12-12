@@ -19,6 +19,4 @@ latest_posts:
   limit: 5
 ---
 
-I study how neural audio models represent sound. My PhD work at Yale asked whether end-to-end audio encoders give the frequency components that make up a sound, such as a single partial of a note, their own stable directions in latent space, and found structural reasons they often don't.
 
-The paper is [on arXiv](https://arxiv.org/abs/2607.08545), and a five-part blog series walks through it for a general audience. I'm interested in what these bottlenecks mean for physical AI: models that have to perceive and act on the physical world, not only describe it.
