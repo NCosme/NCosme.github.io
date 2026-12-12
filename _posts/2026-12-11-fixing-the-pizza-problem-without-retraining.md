@@ -8,6 +8,8 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
+    affiliations:
+      name: Yale University
 toc:
   - name: "One idea: rotate to a more friendly basis"
   - name: "The idea: a change of basis in the latent"

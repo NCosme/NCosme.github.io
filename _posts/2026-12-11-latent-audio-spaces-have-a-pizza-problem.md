@@ -8,6 +8,8 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
+    affiliations:
+      name: Yale University
 toc:
   - name: "Randomly initialized encoders behave near-linearly"
   - name: "Trained encoders behave non-linearly"

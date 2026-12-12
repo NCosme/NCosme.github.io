@@ -8,6 +8,8 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
+    affiliations:
+      name: Yale University
 toc:
   - name: "How are representational budgets spent?"
   - name: "Questions worth asking of any sensory encoder"

@@ -8,6 +8,8 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
+    affiliations:
+      name: Yale University
 toc:
   - name: "The pitch paradox"
   - name: "Registering vs encoding"
