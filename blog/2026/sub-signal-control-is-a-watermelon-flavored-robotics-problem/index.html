@@ -1,0 +1,173 @@
+<!DOCTYPE html> <html> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Sub-signal control is a watermelon-flavored robotics problem | Nicole Cosme-Clifford </title> <meta name="author" content="Nicole Cosme-Clifford"> <meta name="description" content="Robots perceive through signals (contact, vibration, tactile, motor current, audio) whose recurring parts sit below the token of any learned encoder, so the diagnosis and fix from audio are a research agenda for embodied systems, and a precondition for policies that generalize across contexts."> <meta name="keywords" content="physical AI, embodied intelligence, mechanistic interpretability, AI, audio, robotics"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://nicole-cosme-clifford.com/blog/2026/sub-signal-control-is-a-watermelon-flavored-robotics-problem/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/css/al-folio-distill.css?v=fb7196ec07cb5299d51b2cbdc69c23d7"> <script>
+  window.alFolioDistill = window.alFolioDistill || {};
+  window.alFolioDistill.templateLoader = {"url":"/assets/js/distillpub/template.v2.js","integrity":"sha256-R5CDHO0C98TyAJss32l4ztqDUfAGDTtZ3Zs6qxMuJxo=","remote":false};
+</script> <script src="/assets/js/distillpub/template.v2.js" integrity="sha256-R5CDHO0C98TyAJss32l4ztqDUfAGDTtZ3Zs6qxMuJxo="></script> <script src="/assets/js/distillpub/transforms.v2.js" integrity="sha256-XYVZD1ZSuRCrJBEBl0nIPvWlo/u5tzmtyStFV7a/PTk="></script> </head> <body> <d-front-matter> <script async type="text/json">
+      {
+            "title": "Sub-signal control is a watermelon-flavored robotics problem",
+            "description": "Robots perceive through signals (contact, vibration, tactile, motor current, audio) whose recurring parts sit below the token of any learned encoder, so the diagnosis and fix from audio are a research agenda for embodied systems, and a precondition for policies that generalize across contexts.",
+            "published": "December 11, 2026",
+            "authors": [
+              
+              {
+                "author": "Nicole Cosme-Clifford",
+                "authorURL": "https://nicole-cosme-clifford.com",
+                "affiliations": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ]
+              }
+              
+            ],
+            "katex": {
+              "delimiters": [
+                {
+                  "left": "$",
+                  "right": "$",
+                  "display": false
+                },
+                {
+                  "left": "$$",
+                  "right": "$$",
+                  "display": true
+                }
+              ]
+            }
+          }
+    </script> </d-front-matter> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Nicole</span> Cosme-Clifford </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="post distill"> <d-title> <h1>Sub-signal control is a watermelon-flavored robotics problem</h1> <p>Robots perceive through signals (contact, vibration, tactile, motor current, audio) whose recurring parts sit below the token of any learned encoder, so the diagnosis and fix from audio are a research agenda for embodied systems, and a precondition for policies that generalize across contexts.</p> </d-title> <d-byline></d-byline> <d-article> <d-contents> <nav class="l-text figcaption"> <h3>Contents</h3> <div> <a href="#how-are-representational-budgets-spent">How are representational budgets spent?</a> </div> <div> <a href="#questions-worth-asking-of-any-sensory-encoder">Questions worth asking of any sensory encoder</a> </div> <div> <a href="#references">References</a> </div> </nav> </d-contents> <p><em>This work was done during my PhD at Yale. Views are my own.</em></p> <p>It was hot in Brooklyn this summer, so I shared some cold watermelon with my one-year-old. He normally eats fruit with his hands, but once he saw me use a fork, he wanted one too. After a few missed attempts (baby forks are dull and bendy), he speared a piece and ate it. I was thrilled, and reminded of Moravec’s paradox (Moravec, 1988).</p> <p>Learning to use a new utensil is a complex neuromechanical action, but my little one was likely not figuring it out from scratch. My weekly baby emails tell me he was reusing sensorimotor memory from past interactions with objects. That’s interesting from a representation learning standpoint, because reusing sensorimotor memory requires the body to encode sensory input in a way that lets similar experiences be meaningfully related. (Just like the auditory system does with sound; see Posts 1-3).</p> <p>Take slip correction. As I understand it, friction between a slipping fork and the hand produces a vibration with characteristic frequency structure. The hand makes that input both legible and usable, just like the cochlea does: sensory nerve fibers turn the vibration into an electrical response the nervous system can read, and the mechanoreceptive endings on those fibers sort that response into broad, frequency-tuned channels. This gives the body terms it can use to compare a new event to past ones. If a silicone spoon and a fork have similar contact physics, they should excite the same channels in similar ways, so the two events can relate through their shared terms. Without this kind of piece-wise encoding, reuse gets harder whenever some of the terms match but the overall context differs.</p> <p>Less watermelon for the baby.</p> <p>This is a gloss of a complex and specific process, but it makes a general point that echoes the argument I’ve been making for audio throughout this series. Encoding is one part of a larger system, and it sets the vocabulary that the rest of the system gets to work with. That holds for anything that encodes data, but it’s pressing for the learned encoders in physical AI systems. We increasingly want to interact directly with the representations these encoders learn, to improve performance, debug, and keep systems safe. Do those representations support meaningful interaction, the way human touch seems to?</p> <p>Maybe. This series has been asking that question in audio, where the physics is well understood and learned encoders are the industry standard. But I’m increasingly interested in tactile encoding as well. So, this last post is super speculative and question-forward. It asks what the things I discussed in previous posts mean for tactile sensing robots.</p> <p>Fair warning: (1) tactile sensing has other kinds of structure (e.g., pressure, shape) that I haven’t studied, so I won’t claim anything about those here. (2) I’m still quite new to this domain, so I’m definitely wrong about some of this, but I will refine as I learn!</p> <h2 id="how-are-representational-budgets-spent">How are representational budgets spent?</h2> <p>When we train a physical AI model toward a specific objective (reconstruction, classification), the encoder learns a representational vocabulary that serves that objective by minimizing some cost. By that measure, many state-of-the-art models look more and more capable. They benchmark better and better.</p> <p>It’s tempting to take that as proof that their vocabularies also support the features and tasks we care about. But benchmarks are incomplete proxies. They mostly tell us how well, how cheaply, or how quickly a model reaches its training objective. A model can get real mileage from any number of vocabularies (both pizzerias in Post 3 sell pizza), so a benchmark doesn’t tell us whether it also found steerable, generalizable, or debuggable structure along the way. We have to go looking for that, which means auditing the encoder against the tasks we actually want to do, as in the earlier posts.</p> <p>That turns the question into one about budget. Every encoder has a limited amount of representational capacity (familiar from the superposition hypothesis in image and language models; Elhage et al., 2022). Is it spent on structure we can reuse and steer, or on structure that serves the training objective but gives us few levers? For audio, the earlier posts suggest that much of it goes to the second kind. This actually feels like a lukewarm budget decision. The structure we want is in there, but it gets increasingly tangled with training, so a lot of the capacity we paid for in compute, data and parameters increasingly buys us out of some (not all) meaningful structure. Having already paid, the least we can do is get more out of it, which is what Post 4 tried.</p> <p>So, who should care about this? If your goal is plausible output (e.g., I just want to generate realistic audio), the texture-first vocabulary is fine. We’re already there. You don’t need access to individual parts to generate convincing sound, and none of this is a huge problem. If your goal is to change specific attributes, transfer across conditions, or intervene reliably, maybe representational budget allocation is something to think about.</p> <h2 id="questions-worth-asking-of-any-sensory-encoder">Questions worth asking of any sensory encoder</h2> <p>I can’t say with certainty how much of this carries over to domains like touch. I can only speculate that perhaps it does. Imagine a robot using pure tactile encoders (like neuromorphic skins), rather than visual encoders. If the hypothesis above is right, and meaningful recurrent structure lives at the sub-signal level, but those encoders also tokenize the whole signal, they risk having the same problem as audio models. Perhaps this contributes to poor generalization, as a slip on a new object may land somewhere the policy has never seen, even though the slip itself is physically familiar. More data, as in audio, would then sample the existing whole-signal manifold more densely, so the robot is covered across more and more situations. But it would not improve generalization over sub-signal features. (I have not tested any of this. I’m just spitballing based on the audio results.)</p> <p>This is just one small piece of the generalization puzzle, but if the hypotheses above are right, then it is worth thinking about. Many same questions apply here as in audio, and they’re fairly cheap to ask:</p> <ul> <li> <p><strong>Where does the recurring structure live, relative to the token?</strong> If the parts you care about (a vibration mode, a contact resonance, a slip signature) are finer than what one token summarizes, the encoder has to expose them somehow, and it’s worth checking that it does.</p> </li> <li> <p><strong>Does the thing you want to generalize over keep its direction across contexts?</strong> Find its direction when it happens alone, then check whether that direction still holds when other things happen at the same time (Post 2). Testing it alone isn’t enough, because alone, the part is the whole signal.</p> </li> <li> <p><strong>How does the trained encoder compare to an untrained copy?</strong> In audio, the untrained copy was the more organized one, at least for parts (Post 3). An untrained or simple linear baseline shows what the architecture gives you for free and what training changes.</p> </li> <li> <p><strong>Does the structure have a known form?</strong> Vibration modes, motor and gear frequencies and sampling rates are all known in advance. Where the form is known, a fixed reader on the frozen encoder may recover stable directions cheaply, without retraining (Post 4). Where it isn’t (contact semantics, task goals), that’s what learning is for.</p> </li> </ul> <p>In sum, this series argued that (1) learned encoders choose their own vocabulary, (2) that vocabulary can hide the recurring physical parts we care about, (3) we can measure how badly the parts are hidden, and (4) when those parts have a known form, we can sometimes un-hide them cheaply. I think these issues and questions matter most for embodied/physical intelligence systems, because generalization over recurrent structure is a big deal here. We tend to tokenize as we learn, hoping recurrent structure comes out in the process, but perhaps there’s value in separating these (as many before me have argued; e.g., Ravanelli &amp; Bengio, 2018; Engel et al., 2020; Zeghidour et al., 2021).</p> <p>If you work on sensory encoders for robots, wearables or anything else that touches the physical world, I’d love to hear whether these questions turn up anything in your models. I plan to test this all with tactile data in the near future, to see what comes out of it. Hopefully I will prove myself wrong just enough to settle on a useful kernel of truth. More watermelon, less strawberry.</p> <h2 id="references">References</h2> <ul> <li> <p>Elhage, N., Hume, T., Olsson, C., Schiefer, N., Henighan, T., Kravec, S., et al. (2022). Toy models of superposition. <em>Transformer Circuits Thread</em>. <a href="https://arxiv.org/abs/2209.10652" rel="external nofollow noopener" target="_blank">arXiv:2209.10652</a></p> </li> <li> <p>Engel, J., Hantrakul, L., Gu, C., &amp; Roberts, A. (2020). DDSP: Differentiable digital signal processing. <em>ICLR</em>. <a href="https://arxiv.org/abs/2001.04643" rel="external nofollow noopener" target="_blank">arXiv:2001.04643</a></p> </li> <li> <p>Moravec, H. (1988). <em>Mind Children: The Future of Robot and Human Intelligence</em>. Harvard University Press.</p> </li> <li> <p>Ravanelli, M., &amp; Bengio, Y. (2018). Speaker recognition from raw waveform with SincNet. <em>IEEE SLT</em>. <a href="https://arxiv.org/abs/1808.00158" rel="external nofollow noopener" target="_blank">arXiv:1808.00158</a></p> </li> <li> <p>Zeghidour, N., Teboul, O., de Chaumont Quitry, F., &amp; Tagliasacchi, M. (2021). LEAF: A learnable frontend for audio classification. <em>ICLR</em>. <a href="https://arxiv.org/abs/2101.08596" rel="external nofollow noopener" target="_blank">arXiv:2101.08596</a></p> </li> </ul> </d-article> <d-appendix> <d-footnote-list></d-footnote-list> <d-citation-list></d-citation-list> </d-appendix> <d-bibliography src="/assets/bibliography/"></d-bibliography> <d-article> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/fixing-the-pizza-problem-without-retraining/">Fixing the pizza problem without retraining</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/latent-audio-spaces-have-a-pizza-problem/">Latent audio spaces have a...pizza problem?</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/audio-interpretability-tools-have-a-swiss-cheese-problem/">Audio interpretability tools have a swiss cheese problem</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2026/audio-ai-has-a-strawberry-flavored-problem/">Audio AI has a strawberry flavored problem</a> </li> </ul> <br> <br> </d-article> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Nicole Cosme-Clifford. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script src="/assets/js/distillpub/overrides.js"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "post-sub-signal-control-is-a-watermelon-flavored-robotics-problem",
+        
+          title: "Sub-signal control is a watermelon-flavored robotics problem",
+        
+        description: "Robots perceive through signals (contact, vibration, tactile, motor current, audio) whose recurring parts sit below the token of any learned encoder, so the diagnosis and fix from audio are a research agenda for embodied systems, and a precondition for policies that generalize across contexts.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/sub-signal-control-is-a-watermelon-flavored-robotics-problem/";
+          
+        },
+      },{id: "post-fixing-the-pizza-problem-without-retraining",
+        
+          title: "Fixing the pizza problem without retraining",
+        
+        description: "A fixed filterbank, run over time on a frozen DAC latent (GLRF), gives components consistent, specific directions with no training and no change to the encoder or decoder, and standard reconstruction metrics can’t see the difference.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/fixing-the-pizza-problem-without-retraining/";
+          
+        },
+      },{id: "post-latent-audio-spaces-have-a-pizza-problem",
+        
+          title: "Latent audio spaces have a...pizza problem?",
+        
+        description: "Randomly initialized audio encoders give components consistent directions because they behave almost linearly; training makes the signals reaching their activations much larger, which pushes them into the nonlinear regime, and the directions become context-dependent.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/latent-audio-spaces-have-a-pizza-problem/";
+          
+        },
+      },{id: "post-audio-interpretability-tools-have-a-swiss-cheese-problem",
+        
+          title: "Audio interpretability tools have a swiss cheese problem",
+        
+        description: "Trained audio encoders register sub-token structure (the latent changes when a component changes) but don’t encode it: a component like A440 has no consistent direction a downstream model can reuse across contexts.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/audio-interpretability-tools-have-a-swiss-cheese-problem/";
+          
+        },
+      },{id: "post-audio-ai-has-a-strawberry-flavored-problem",
+        
+          title: "Audio AI has a strawberry flavored problem",
+        
+        description: "Neural audio encoders tokenize sound at the level of whole windows (textures), so the components that make up a sound, like the 440 Hz partial of an A, sit below the token and are not directly available to anything trained on the tokens.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/audio-ai-has-a-strawberry-flavored-problem/";
+          
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/NCosme", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
