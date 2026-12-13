@@ -8,8 +8,6 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
-    affiliations:
-      name: Yale University
 toc:
   - name: "Language"
   - name: "Audio"
@@ -142,13 +140,15 @@ But if the tokens encode whole moments of sound without also providing a reliabl
 
 Now, one can easily argue that convolutional audio encoders (currently SOTA) are designed to handle exactly this problem. They are typically built from stacks of one-dimensional convolutional filters. The first layer operates directly on the raw waveform, and later layers operate on its outputs, but each filtering step has some effect on the frequency content of what passes through it. We call this effect a *frequency response*: it passes some frequencies and attenuates others. So, a bank of these filters tuned to specific parts of the frequency spectrum could, in theory, isolate narrow frequency regions that each localize all the fuzzy variants of one component (e.g., 440 Hz). Or perhaps each filter could isolate multiple components at once. Time-frequency structure could also stabilize via a combination of channels (a direction in the high-dimensional latent activation space), which is, perhaps, the most likely option. Either way, convolutional filtering may save the model from strawberry-flavored demise.
 
-## So, does this actually happen?
+Except that I don't think it does. 
 
 My research leads me to believe that many SOTA audio models encode whole moments of sound without giving recurring sub-token structure stable directions. Audio interpretability researchers have started to circle around this issue, but to my knowledge, it is still a fuzzy problem (e.g., Sadok et al., 2025; Ye et al., 2025; Vigneaux & Cole, 2026; Torres et al., 2025; Hawley & Tackett, 2024). 
 
 The next post in this series shows that three state-of-the-art encoders do not give sub-token acoustic structures context-independent directions; those structures are only represented implicitly, in context-dependent chunks. The post after that offers a reason why: randomly initialized versions of most encoders I tested actually do give recurring acoustic structure stable directions, and training undoes this (ironically, owing to nonlinearities that are supposed to help bring out structure). The final two posts suggest one way to recover some of that structure in trained models, and implications for physical AI domains other than audio.
 
 I'm gonna go make some strawberry jam.
+
+*Claude helped edit grammar and make figures for this post.*
 
 ## References
 
