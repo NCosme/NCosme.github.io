@@ -8,8 +8,7 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
-    affiliations:
-      name: Yale University
+
 toc:
   - name: "How are representational budgets spent?"
   - name: "Questions worth asking of any sensory encoder"
@@ -59,6 +58,8 @@ Of course, representation is just one small piece of the generalization puzzle, 
 In sum, this series argued that (1) learned encoders choose their own vocabulary, (2) that vocabulary can hide the recurring physical parts we care about, (3) we can measure how badly the parts are hidden, and (4) when those parts have a known form, we can sometimes un-hide them cheaply. I think these issues and questions matter most for embodied/physical intelligence systems, because generalization over recurrent structure is a big deal here. We tend to tokenize as we learn, hoping recurrent structure comes out in the process, but perhaps there's value in separating these (as many before me have argued; e.g., Ravanelli & Bengio, 2018; Engel et al., 2020; Zeghidour et al., 2021) or, at least, ensuring that learned tokenizers actually do find the structure that downstream tasks need.
 
 If you work on sensory encoders for robots, wearables or anything else that touches the physical world, I'd love to hear whether these questions turn up anything in your models. I plan to test this all with tactile data in the near future, to see what comes out of it. Hopefully I will prove myself wrong just enough to settle on a useful kernel of truth. More watermelon, less strawberry.
+
+*Claude helped edit grammar and make figures for this post.*
 
 ## References
 
