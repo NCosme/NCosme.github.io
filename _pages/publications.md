@@ -18,3 +18,10 @@ nav_order: 2
 {% bibliography %}
 
 </div>
+
+<style>
+  /* Publications flush with the left margin */
+  .publications ol.bibliography { padding-left: 0; }
+  .publications .row > .abbr { display: none; }
+  .publications .row > .col-sm-8 { flex: 0 0 100%; max-width: 100%; }
+</style>
