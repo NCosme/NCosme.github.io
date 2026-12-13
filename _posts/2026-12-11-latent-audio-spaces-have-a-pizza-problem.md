@@ -8,8 +8,7 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
-    affiliations:
-      name: Yale University
+
 toc:
   - name: "Randomly initialized encoders behave near-linearly"
   - name: "Trained encoders behave non-linearly"
@@ -142,6 +141,8 @@ I think the big takeaway is this: the second pizzeria plays by its own fun Brook
 This lands fairly close to some recent work in the LLM interpretability space, which argues that individual neurons are actually legible, but they encode the model's own way of carving things up, not ours (Cammarata, 2026). In a way, this is all kinda obvious. Left to its own devices, the encoder learns its own way of organizing sound, which is exactly what we asked it to do.
 
 **Bonus: Won't scale fix this?** A natural objection is that more data, compute or parameters will sort it out. I am skeptical of betting on this blindly. Scaling laws (e.g., Kaplan et al., 2020) generally track the training objective (how well the sound is rebuilt, how plausible the output is), and as this post argued, an encoder can do very well on that objective without giving each part a stable direction. More data of the same kind gives the encoder a finer view of the same texture-based manifold, so I'd expect the same kind of organization, just more of it. More compute without a new architecture mostly means training the same encoder longer, toward the same objective, which doesn't seem like it will solve the texture problem either. More parameters could help, in theory, but nothing in a typical reconstruction loss (even a spectral loss) rewards spending them on stable directions. Getting stable directions out of training would take a new pressure in the objective, something that rewards them directly. Or...refactoring the existing basis. This is the topic of Post 4.
+
+*Claude helped edit grammar and make figures for this post.*
 
 ## References
 
