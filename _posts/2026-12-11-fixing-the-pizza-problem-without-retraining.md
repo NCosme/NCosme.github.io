@@ -8,8 +8,7 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
-    affiliations:
-      name: Yale University
+
 toc:
   - name: "One idea: rotate to a more friendly basis"
   - name: "The idea: a change of basis in the latent"
@@ -92,6 +91,8 @@ Fifth, a fixed filterbank beating a learned SAE sounds like it runs against the 
 To that point, the proposed basis is one highly experimental idea for an already trained model. Other ideas: design the encoder's downsampling so fewer frequencies fold together, put a fixed filterbank in front of the encoder instead of behind it (e.g., Ravanelli & Bengio, 2018; Zeghidour et al., 2021), or train a small learned adapter on mixtures rather than on solo tones. But for now, the thing I like about the fixed basis is that it doesn't ask anything extra of the encoder. It's just a cheap capability gain.
 
 That idea travels beyond audio. Any frozen encoder that operates in domains for which spectrotemporal structure has meaning (e.g., sensory encoders in robotics, neural signal decoding algorithms in BCI) has an analogous challenge. So a fixed reader matched to the local frame rate may also help recover structure here without touching the model. Post 5, the last in the series, explores this idea.
+
+*Claude helped edit grammar and make figures for this post.*
 
 ## References
 
