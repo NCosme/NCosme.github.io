@@ -8,8 +8,7 @@ categories: structural-bottlenecks
 authors:
   - name: Nicole Cosme-Clifford
     url: "https://nicole-cosme-clifford.com"
-    affiliations:
-      name: Yale University
+
 toc:
   - name: "The pitch paradox"
   - name: "Registering vs encoding"
@@ -129,6 +128,8 @@ Post 1 established that the encoder tokenizes whole chunks of the signal at once
 Recent probe studies suggest that they do. However, these tests generally don't consider mixtures. When we also test mixtures, it seems that the encoders give context-dependent directions, not stable ones. None of this means the probe studies are wrong. They let us confirm that some holistic waveform shape has a reliable subspace. The trouble is that, when the signal is a single pure tone, a high score on this test is easy to conflate with the idea that sub-token structure also has a subspace a downstream model can rely on. This post was meant to tease these two things apart, as the second one is necessary for generalization and fine control.
 
 Post 3 theorizes why this might happen. To that end, I'll leave us on a cliffhanger: the spectrogram baseline scored ~0.98 in the above tests, and the trained encoders scored 0.34 to 0.49. However, if we test randomly initialized versions of the same encoders (to simulate those encoders before training), they score 0.87 to 0.88. In short, randomly initialized encoders give sub-token time-frequency structure a stable subspace, and training seems to take it away. Why?
+
+*Claude helped edit grammar and make figures for this post.*
 
 ## References
 
