@@ -21,7 +21,11 @@ latest_posts:
   limit: 5
 ---
 
-PhD @ Yale. Taking apart audio models to learn how they generalize, then making them better. Thinking next about task generalization in embodied AI.
+Hello, world! I'm Nicole. I like taking things apart to understand how they work, and how I can make them work better. I also like to build cool new things. 
+
+I'm a PhD candidate at Yale, where I take apart audio models to understand how they generalize. To generalize, a model has to find the structure that recurs in its data. Acoustic physics tells us where that structure lives, but I show that state-of-the-art encoders don't get the memo. Untrained encoders do, and training hides it. I trace why this happens from first principles and build cheap fixes. Next, I'd love to bring this to embodied AI, where I suspect the same blind spot limits how robots generalize over sound and tactile data.
+
+Outside of research, I spend my time playing folk music, baking cookies, and exploring the outdoors with my family. 
 
 
 <style>
