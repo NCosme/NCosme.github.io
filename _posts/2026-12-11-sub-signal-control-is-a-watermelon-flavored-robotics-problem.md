@@ -1,6 +1,6 @@
 ---
 layout: distill
-title: "Part 5: Sub-signal control is a watermelon-flavored robotics problem"
+title: "Part 5: Sub-signal control is important for physical AI, broadly"
 description: "Scrambled structure is a problem whenever sensory encoders reason over structured physical data, which makes it relevant to physical AI and robotics."
 date: 2026-12-11 09:00:00
 tags: audio interpretability
